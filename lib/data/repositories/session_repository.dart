@@ -22,8 +22,14 @@ class SessionRepository extends ChangeNotifier {
   final ProfileService _profileService;
   late final StreamSubscription<void> _signedOutEvents;
   Profile? _profile;
+  String? _pendingConfirmationEmail;
+  bool _confirmationResent = false;
 
   Profile? currentProfile() => _profile;
+
+  String? pendingConfirmationEmail() => _pendingConfirmationEmail;
+
+  bool confirmationResent() => _confirmationResent;
 
   Future<void> restore() async {
     final userId = _authService.currentUserId();
@@ -37,7 +43,7 @@ class SessionRepository extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<SignInFailure?> signIn({
+  Future<AuthFailure?> signIn({
     required String email,
     required String password,
   }) async {
@@ -47,12 +53,52 @@ class SessionRepository extends ChangeNotifier {
         password: password,
       );
       _profile = await _loadProfile(userId);
-    } on SignInFailure catch (failure) {
+    } on AuthFailure catch (failure) {
+      if (failure == AuthFailure.emailNotConfirmed) {
+        _pendingConfirmationEmail = email;
+        _confirmationResent = await resendConfirmation() == null;
+      }
       return failure;
     } on Exception {
-      return SignInFailure.unavailable;
+      return AuthFailure.unavailable;
     }
     notifyListeners();
+    return null;
+  }
+
+  Future<AuthFailure?> signUp({
+    required String name,
+    required String email,
+    required String password,
+    required String phone,
+    required Role role,
+  }) async {
+    try {
+      await _authService.signUp(
+        email: email,
+        password: password,
+        profile: {'name': name, 'phone': phone, 'role': role.name},
+      );
+    } on AuthFailure catch (failure) {
+      return failure;
+    } on Exception {
+      return AuthFailure.unavailable;
+    }
+    _pendingConfirmationEmail = email;
+    notifyListeners();
+    return null;
+  }
+
+  Future<AuthFailure?> resendConfirmation() async {
+    final email = _pendingConfirmationEmail;
+    if (email == null) return AuthFailure.unavailable;
+    try {
+      await _authService.resendConfirmation(email);
+    } on AuthFailure catch (failure) {
+      return failure;
+    } on Exception {
+      return AuthFailure.unavailable;
+    }
     return null;
   }
 

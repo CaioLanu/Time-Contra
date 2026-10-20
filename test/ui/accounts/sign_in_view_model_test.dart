@@ -56,7 +56,7 @@ void main() {
   });
 
   test('limite de tentativas mostra a mensagem da regra 5', () async {
-    authService.nextFailure = SignInFailure.tooManyAttempts;
+    authService.nextFailure = AuthFailure.tooManyAttempts;
 
     await viewModel.signIn(
       email: 'gestor@exemplo.test',
@@ -68,6 +68,24 @@ void main() {
       'Muitas tentativas seguidas. Espere alguns minutos e tente de novo.',
     );
   });
+
+  test(
+    'cenário 9: conta sem confirmação reenvia o link e espera a confirmação',
+    () async {
+      authService.unconfirmedEmails.add('gestor@exemplo.test');
+
+      await viewModel.signIn(
+        email: 'gestor@exemplo.test',
+        password: 'senha-certa',
+      );
+
+      expect(viewModel.awaitingConfirmation, isTrue);
+      expect(viewModel.errorMessage, isNull);
+      expect(authService.resentTo, ['gestor@exemplo.test']);
+      expect(session.pendingConfirmationEmail(), 'gestor@exemplo.test');
+      expect(session.currentProfile(), isNull);
+    },
+  );
 
   test('e-mail e senha são validados antes de enviar', () {
     expect(viewModel.validateEmail('nao-e-email'), 'Informe um e-mail válido.');

@@ -83,6 +83,8 @@ O ícone do app, o link de confirmação do e-mail (regra 4) ou o endereço do a
 
 - O e-mail de confirmação leva um link que abre o app no aparelho (deep link `br.com.timecontra.app://login`)
   ou a web.
+- Depois do cadastro, a tela Confirme seu e-mail mostra:
+  > "Enviamos um link de confirmação para {e-mail}. Abra o link para entrar."
 - O link vale por 1 hora. Ao abrir um link válido, a conta é confirmada e o app entra na tela inicial do perfil.
 - Um link vencido ou já usado leva a Entrar com a mensagem:
   > "Este link expirou. Entre com seu e-mail e senha para receber um novo."
@@ -90,6 +92,8 @@ O ícone do app, o link de confirmação do e-mail (regra 4) ou o endereço do a
   > "Você pode reenviar em {segundos} s."
 - Depois do reenvio, a tela mostra:
   > "Enviamos um novo link para {e-mail}."
+- Se o reenvio falha por rede ou pelo Supabase, a tela mostra:
+  > "Não foi possível reenviar o e-mail. Confira sua conexão e tente de novo."
 
 ### 5. Entrar com e-mail e senha (FR-ACC-02)
 

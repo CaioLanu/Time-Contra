@@ -28,7 +28,7 @@ fora do mise: o `flutter doctor` diz o que falta.
 | Formatting | `dart format --output=none --set-exit-if-changed .` |
 | Build | `flutter build web` e `flutter build apk --debug` |
 | Tests | `flutter test` |
-| Run | `flutter run --dart-define-from-file=.env`, com o `.env` preenchido a partir do `.env.example` |
+| Run | `flutter run --dart-define-from-file=.env`, com o `.env` preenchido a partir do `.env.example`; na web, sempre `--web-port 8125`, a porta que o Supabase Auth aceita para o link de confirmação |
 | Docs site | `uvx zensical==0.0.71 build` |
 
 ## Architecture

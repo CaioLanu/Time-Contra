@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../routing/routes.dart';
 
 import '../view_models/sign_in_view_model.dart';
 
@@ -32,6 +35,9 @@ class _SignInScreenState extends State<SignInScreen> {
       email: _emailController.text,
       password: _passwordController.text,
     );
+    if (widget.viewModel.awaitingConfirmation && mounted) {
+      context.go('$confirmEmailPath?from=sign-in');
+    }
   }
 
   @override
@@ -105,6 +111,11 @@ class _SignInScreenState extends State<SignInScreen> {
                         FilledButton(
                           onPressed: viewModel.submitting ? null : _submit,
                           child: const Text('Entrar'),
+                        ),
+                        const SizedBox(height: 8),
+                        TextButton(
+                          onPressed: () => context.push(signUpPath),
+                          child: const Text('Criar conta'),
                         ),
                       ],
                     ),
