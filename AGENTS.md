@@ -27,7 +27,8 @@ fora do mise: o `flutter doctor` diz o que falta.
 | Type check | `flutter analyze`: o analyzer do Dart é o type checker |
 | Formatting | `dart format --output=none --set-exit-if-changed .` |
 | Build | `flutter build web` e `flutter build apk --debug` |
-| Tests | pendente: `flutter test` sai com 1 sem a pasta `test/`, que nasce com o primeiro teste, na #8 |
+| Tests | `flutter test` |
+| Run | `flutter run --dart-define-from-file=.env`, com o `.env` preenchido a partir do `.env.example` |
 | Docs site | `uvx zensical==0.0.71 build` |
 
 ## Architecture
@@ -52,7 +53,7 @@ view → view model → repository → service → Supabase
 | Acesso a uma fonte de dados (Supabase, plataforma) | `lib/data/services/` |
 | Formato de dado da API | `lib/data/model/` |
 | Rotas | `lib/routing/` |
-| Teste | `test/`, espelhando `lib/`; fakes em `testing/` |
+| Teste | `test/`, espelhando `lib/`; fakes em `test/fakes/` |
 
 As features de `lib/ui/` são as áreas do SRS: `accounts`, `fields`, `search`, `bookings`, `payments`,
 `analytics`, `tournaments`.

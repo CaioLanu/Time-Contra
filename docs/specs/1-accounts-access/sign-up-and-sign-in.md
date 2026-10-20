@@ -100,6 +100,8 @@ O ícone do app, o link de confirmação do e-mail (regra 4) ou o endereço do a
   > "Confirme seu e-mail para entrar. Enviamos um novo link para {e-mail}."
 - Quando o Supabase limita as tentativas, o app mostra:
   > "Muitas tentativas seguidas. Espere alguns minutos e tente de novo."
+- Se a rede ou o Supabase falham, o app fica em Entrar e mostra:
+  > "Não foi possível entrar. Confira sua conexão e tente de novo."
 
 ### 6. Entrar com Google ou Apple
 
@@ -332,7 +334,7 @@ Os mesmos campos nas duas telas, exceto E-mail e Senha, que só existem em Criar
 | --- | --- | --- | --- |
 | Criar conta | Regra 3 | Sempre; valida ao tocar | Erro: "Não foi possível criar a conta. Confira sua conexão e tente de novo." |
 | Concluir | Grava `profiles` e abre a tela inicial do perfil | Sempre; valida ao tocar | Erro: "Não foi possível salvar seus dados. Confira sua conexão e tente de novo." |
-| Entrar | Regra 5 | Sempre; valida ao tocar | Erro: "E-mail ou senha incorretos." |
+| Entrar | Regra 5 | Sempre; valida ao tocar | Erro: "E-mail ou senha incorretos." · Falha de rede: "Não foi possível entrar. Confira sua conexão e tente de novo." |
 | Continuar com Google | Regra 6 | Sempre | Erro: "Não foi possível entrar com Google. Tente de novo." |
 | Continuar com Apple | Regra 6 | Sempre | Erro: "Não foi possível entrar com Apple. Tente de novo." |
 | Reenviar e-mail | Regra 4 | 60 segundos depois do último envio | Sucesso: "Enviamos um novo link para {e-mail}." |

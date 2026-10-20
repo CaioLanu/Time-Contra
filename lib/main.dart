@@ -1,14 +1,55 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
-void main() {
-  runApp(const TimeContraApp());
+import 'data/repositories/session_repository.dart';
+import 'data/services/auth_service.dart';
+import 'data/services/profile_service.dart';
+import 'routing/router.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  const supabaseUrl = String.fromEnvironment('SUPABASE_URL');
+  const supabaseKey = String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
+  if (supabaseUrl.isEmpty || supabaseKey.isEmpty) {
+    throw StateError(
+      'SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY are required: run with --dart-define-from-file=.env',
+    );
+  }
+  final supabase = await Supabase.initialize(
+    url: supabaseUrl,
+    publishableKey: supabaseKey,
+  );
+  final session = SessionRepository(
+    authService: AuthService(supabase.client.auth),
+    profileService: ProfileService(supabase.client),
+  );
+  await session.restore();
+  final messengerKey = GlobalKey<ScaffoldMessengerState>();
+  runApp(
+    TimeContraApp(
+      router: buildRouter(session, messengerKey),
+      messengerKey: messengerKey,
+    ),
+  );
 }
 
 class TimeContraApp extends StatelessWidget {
-  const TimeContraApp({super.key});
+  const TimeContraApp({
+    super.key,
+    required this.router,
+    required this.messengerKey,
+  });
+
+  final GoRouter router;
+  final GlobalKey<ScaffoldMessengerState> messengerKey;
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(title: 'Time-Contra', home: Scaffold());
+    return MaterialApp.router(
+      title: 'Time-Contra',
+      routerConfig: router,
+      scaffoldMessengerKey: messengerKey,
+    );
   }
 }
