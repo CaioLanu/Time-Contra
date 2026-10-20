@@ -1,9 +1,9 @@
 # 1.1 — Criar conta e entrar (gestor e locatário)
 
-> **Status:** closed
+> **Status:** published
 > **Perfil:** UI
 > **Módulo:** `lib/ui/accounts/`, `lib/data/`, `supabase/`
-> **Épico:** —
+> **Épico:** #1
 > **Requisitos:** FR-ACC-01, FR-ACC-02, FR-ACC-03, BR-01, BR-05, NFR-INTR-01
 > **Sprint:** 1
 
@@ -380,10 +380,10 @@ Os mesmos campos nas duas telas, exceto E-mail e Senha, que só existem em Criar
 
 ## Divisão em tarefas
 
-| # | Título | Escopo | Critério de aceite | Depende de |
-| --- | --- | --- | --- | --- |
-| 1 | Montar o esqueleto do app e do Supabase | Instalar Flutter SDK, Supabase CLI e Deno; `flutter create` com `br.com.timecontra.app`; `supabase init`; `lib/` no layout do `AGENTS.md`; gates na seção Commands | O app abre uma tela vazia no Android e na web, e todos os gates do `AGENTS.md` rodam com código de saída 0 | — |
-| 2 | Criar perfis e fotos no Supabase | Migration de `profiles` com RLS, o trigger de cadastro e a regra de `role` fixo; bucket `avatars` com policies | Cenários 13 e 14 | 1 |
-| 3 | Entrar com e-mail, manter a sessão e separar as telas por perfil | Telas Entrar, Meus campos e Buscar campos; rotas e proteção da regra 1; "Sair" | Cenários 7, 8, 12, 15 e 16 | 2 |
-| 4 | Criar conta por e-mail com confirmação | Telas Criar conta e Confirme seu e-mail; foto; deep link; reenvio | Cenários 1, 2, 3, 4, 5, 6, 9, 17 e 18 | 3 |
-| 5 | Entrar com Google e Apple | Botões sociais, Complete seu cadastro, configuração dos provedores no Supabase | Cenários 10 e 11 | 4 |
+| # | Título | Escopo | Critério de aceite | Depende de | Issue |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Montar o esqueleto do app e do Supabase | Instalar Flutter SDK, Supabase CLI e Deno; `flutter create` com `br.com.timecontra.app`; `supabase init`; `lib/` no layout do `AGENTS.md`; gates na seção Commands | O app abre uma tela vazia no Android e na web, e todos os gates do `AGENTS.md` rodam com código de saída 0 | — | #6 |
+| 2 | Criar perfis e fotos no Supabase | Migration de `profiles` com RLS, o trigger de cadastro e a regra de `role` fixo; bucket `avatars` com policies | Cenários 13 e 14 | 1 | #7 |
+| 3 | Entrar com e-mail, manter a sessão e separar as telas por perfil | Telas Entrar, Meus campos e Buscar campos; rotas e proteção da regra 1; "Sair" | Cenários 7, 8, 12, 15 e 16 | 2 | #8 |
+| 4 | Criar conta por e-mail com confirmação | Telas Criar conta e Confirme seu e-mail; foto; deep link; reenvio | Cenários 1, 2, 3, 4, 5, 6, 9, 17 e 18 | 3 | #9 |
+| 5 | Entrar com Google e Apple | Botões sociais, Complete seu cadastro, configuração dos provedores no Supabase | Cenários 10 e 11 | 4 | #10 |
