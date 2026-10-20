@@ -18,16 +18,16 @@ mapa e reserva. Os requisitos estão em [docs/requirements/](docs/requirements/R
 
 ## Commands
 
-O projeto Flutter ainda não foi criado e o Flutter SDK não está instalado nesta máquina, então nenhum gate roda
-ainda. Cada um entra aqui, com o comando exato, na entrega que cria o app.
+As versões do toolchain estão fixadas em `mise.toml`; `mise install` na raiz instala todas. O Android SDK fica
+fora do mise: o `flutter doctor` diz o que falta.
 
 | Gate | Command |
 | --- | --- |
-| Static analysis | pendente: o projeto Flutter não existe |
-| Type check | pendente: o projeto Flutter não existe |
-| Formatting | pendente: o projeto Flutter não existe |
-| Build | pendente: o projeto Flutter não existe |
-| Tests | pendente: o projeto Flutter não existe |
+| Static analysis | `flutter analyze` |
+| Type check | `flutter analyze`: o analyzer do Dart é o type checker |
+| Formatting | `dart format --output=none --set-exit-if-changed .` |
+| Build | `flutter build web` e `flutter build apk --debug` |
+| Tests | pendente: `flutter test` sai com 1 sem a pasta `test/`, que nasce com o primeiro teste, na #8 |
 | Docs site | `uvx zensical==0.0.71 build` |
 
 ## Architecture
