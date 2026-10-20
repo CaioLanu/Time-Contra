@@ -10,8 +10,12 @@ Precisa de [mise](https://mise.jdx.dev), Docker e o Android SDK (o `flutter doct
 ```sh
 mise install
 supabase start
-flutter run -d chrome
+cp .env.example .env
+flutter run -d chrome --dart-define-from-file=.env
 ```
+
+Preencha o `.env` com a URL e a chave publicável que o `supabase start` mostra. O seed local cria duas contas de
+teste, `gestor@timecontra.test` e `locatario@timecontra.test`; a senha está em `supabase/seed.sql`.
 
 O `mise install` instala as versões fixadas em `mise.toml`: Flutter, Java, Supabase CLI e Deno. O build de iOS
 precisa de um Mac.

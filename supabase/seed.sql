@@ -4,11 +4,11 @@ insert into auth.users (
   confirmation_token, recovery_token, email_change, email_change_token_new
 ) values
   ('00000000-0000-0000-0000-000000000000', 'a0000000-0000-0000-0000-000000000001', 'authenticated',
-   'authenticated', 'gestor@timecontra.test', extensions.crypt('timecontra-teste', extensions.gen_salt('bf')),
+   'authenticated', 'gestor@timecontra.test', extensions.crypt('12345678', extensions.gen_salt('bf')),
    now(), '{"provider": "email", "providers": ["email"]}',
    '{"name": "Gestor de Teste", "phone": "11912345678", "role": "manager"}', now(), now(), '', '', '', ''),
   ('00000000-0000-0000-0000-000000000000', 'a0000000-0000-0000-0000-000000000002', 'authenticated',
-   'authenticated', 'locatario@timecontra.test', extensions.crypt('timecontra-teste', extensions.gen_salt('bf')),
+   'authenticated', 'locatario@timecontra.test', extensions.crypt('12345678', extensions.gen_salt('bf')),
    now(), '{"provider": "email", "providers": ["email"]}',
    '{"name": "Locatário de Teste", "phone": "21987654321", "role": "renter"}', now(), now(), '', '', '', '');
 
