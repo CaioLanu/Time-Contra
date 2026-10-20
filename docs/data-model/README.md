@@ -1,7 +1,16 @@
 # Modelo de dados
 
-O banco ainda não tem nenhuma migration. Os modelos lógico e físico são desenhados a partir do banco, então
-nascem com a primeira migration. Até lá, vale o modelo conceitual abaixo.
+O modelo conceitual mostra o produto inteiro; os modelos lógico e físico mostram só o que já existe no banco.
+
+## Modelos lógico e físico
+
+Gerados a partir do catálogo do banco local depois de aplicar 1 migration
+(`20261020164952_create_profiles_and_avatars`), em 2026-10-20. Há um módulo só (contas), então os diagramas por
+módulo seriam cópias destes e não existem.
+
+![Modelo lógico](diagrams/logical.drawio.svg)
+
+![Modelo físico](diagrams/physical.drawio.svg)
 
 ## Entidades
 
@@ -36,7 +45,9 @@ nascem com a primeira migration. Até lá, vale o modelo conceitual abaixo.
 - Valores em dinheiro são inteiros em centavos de real.
 - Horários são instantes com fuso.
 - Um gestor só alcança os registros dos próprios campos (NFR-SEC-01).
-- O perfil de uma conta não muda depois do cadastro (BR-05).
+- O perfil de uma conta não muda depois do cadastro (BR-05): o usuário não tem permissão de alterar a coluna `role`.
+- Apagar uma conta do Supabase Auth apaga o perfil dela.
+- Nome com 2 a 80 caracteres sem espaços nas pontas; telefone com 10 ou 11 dígitos.
 
 ## Mais
 
