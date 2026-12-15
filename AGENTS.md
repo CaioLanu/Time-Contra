@@ -18,16 +18,17 @@ mapa e reserva. Os requisitos estão em [docs/requirements/](docs/requirements/R
 
 ## Commands
 
-O projeto Flutter ainda não foi criado e o Flutter SDK não está instalado nesta máquina, então nenhum gate roda
-ainda. Cada um entra aqui, com o comando exato, na entrega que cria o app.
+As versões do toolchain estão fixadas em `mise.toml`; `mise install` na raiz instala todas. O Android SDK fica
+fora do mise: o `flutter doctor` diz o que falta.
 
 | Gate | Command |
 | --- | --- |
-| Static analysis | pendente: o projeto Flutter não existe |
-| Type check | pendente: o projeto Flutter não existe |
-| Formatting | pendente: o projeto Flutter não existe |
-| Build | pendente: o projeto Flutter não existe |
-| Tests | pendente: o projeto Flutter não existe |
+| Static analysis | `flutter analyze` |
+| Type check | `flutter analyze`: o analyzer do Dart é o type checker |
+| Formatting | `dart format --output=none --set-exit-if-changed .` |
+| Build | `flutter build web` e `flutter build apk --debug` |
+| Tests | `flutter test` |
+| Run | `flutter run --dart-define-from-file=.env`, com o `.env` preenchido a partir do `.env.example`; na web, sempre `--web-port 8125`, a porta que o Supabase Auth aceita para o link de confirmação |
 | Docs site | `uvx zensical==0.0.71 build` |
 
 ## Architecture
@@ -52,7 +53,7 @@ view → view model → repository → service → Supabase
 | Acesso a uma fonte de dados (Supabase, plataforma) | `lib/data/services/` |
 | Formato de dado da API | `lib/data/model/` |
 | Rotas | `lib/routing/` |
-| Teste | `test/`, espelhando `lib/`; fakes em `testing/` |
+| Teste | `test/`, espelhando `lib/`; fakes em `test/fakes/` |
 
 As features de `lib/ui/` são as áreas do SRS: `accounts`, `fields`, `search`, `bookings`, `payments`,
 `analytics`, `tournaments`.

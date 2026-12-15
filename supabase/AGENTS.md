@@ -18,14 +18,14 @@ O backend: o schema do Postgres, as policies de acesso e as Edge Functions.
 
 ## Commands
 
-O `supabase init` ainda não rodou, e o Supabase CLI e o Deno não estão instalados nesta máquina.
+Os comandos rodam na raiz do repo e precisam do Supabase local de pé (`supabase start`, com Docker).
 
 | Gate | Command |
 | --- | --- |
-| Static analysis | pendente: `supabase/` não foi inicializado |
-| Type check | pendente: nenhuma Edge Function existe |
-| Formatting | pendente: nenhuma Edge Function existe |
-| Tests | pendente: `supabase/` não foi inicializado |
+| Static analysis | `supabase db lint` |
+| Type check | n/a: nenhuma Edge Function existe até o M2 |
+| Formatting | n/a: nenhuma Edge Function existe até o M2 |
+| Tests | `supabase test db` |
 
 ## Architecture
 
@@ -33,6 +33,7 @@ O `supabase init` ainda não rodou, e o Supabase CLI e o Deno não estão instal
 | --- | --- |
 | Configuração do projeto local | `supabase/config.toml` |
 | Migration | `supabase/migrations/<timestamp>_<name>.sql` |
+| Teste do banco (pgTAP) | `supabase/tests/<name>_test.sql`, criado com `supabase test new <name>` |
 | Dados de desenvolvimento | `supabase/seed.sql` |
 | Edge Function | `supabase/functions/<name>/index.ts` |
 
