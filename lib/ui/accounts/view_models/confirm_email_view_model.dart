@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../../../data/repositories/session_repository.dart';
-import '../../../data/services/auth_service.dart';
+import '../../../domain/models/auth_failure.dart';
 
 class ConfirmEmailViewModel extends ChangeNotifier {
   ConfirmEmailViewModel(

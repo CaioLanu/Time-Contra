@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:timecontra/data/services/photo_picker_service.dart';
+import 'package:timecontra/domain/models/photo_rejected.dart';
 import 'package:timecontra/domain/models/photo_source.dart';
 
 class FakePhotoPickerService implements PhotoPickerService {

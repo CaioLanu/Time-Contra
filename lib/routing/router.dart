@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../data/repositories/photo_repository.dart';
 import '../data/repositories/session_repository.dart';
-import '../data/services/photo_picker_service.dart';
 import '../domain/models/profile.dart';
 import '../ui/accounts/view_models/confirm_email_view_model.dart';
 import '../ui/accounts/view_models/sign_in_view_model.dart';
@@ -46,7 +46,7 @@ Redirect? redirectFor(
 
 GoRouter buildRouter(
   SessionRepository session,
-  PhotoPickerService photoPicker,
+  PhotoRepository photos,
   GlobalKey<ScaffoldMessengerState> messengerKey,
 ) {
   void showNotice(String notice) {
@@ -77,7 +77,7 @@ GoRouter buildRouter(
       GoRoute(
         path: signUpPath,
         builder: (context, state) =>
-            SignUpScreen(viewModel: SignUpViewModel(session, photoPicker)),
+            SignUpScreen(viewModel: SignUpViewModel(session, photos)),
       ),
       GoRoute(
         path: confirmEmailPath,

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:timecontra/data/services/auth_service.dart';
+import 'package:timecontra/domain/models/auth_failure.dart';
 
 class FakeAuthService implements AuthService {
   FakeAuthService({required this.accounts});

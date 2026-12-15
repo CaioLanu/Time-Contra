@@ -3,9 +3,8 @@ import 'dart:ui' as ui;
 
 import 'package:image_picker/image_picker.dart';
 
+import '../../domain/models/photo_rejected.dart';
 import '../../domain/models/photo_source.dart';
-
-class PhotoRejected implements Exception {}
 
 bool isAcceptedPhoto(Uint8List bytes) {
   const maxBytes = 5 * 1024 * 1024;

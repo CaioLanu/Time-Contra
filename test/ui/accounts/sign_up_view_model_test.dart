@@ -1,8 +1,9 @@
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:timecontra/data/repositories/photo_repository.dart';
 import 'package:timecontra/data/repositories/session_repository.dart';
-import 'package:timecontra/data/services/auth_service.dart';
+import 'package:timecontra/domain/models/auth_failure.dart';
 import 'package:timecontra/domain/models/photo_source.dart';
 import 'package:timecontra/domain/models/profile.dart';
 import 'package:timecontra/ui/accounts/view_models/sign_up_view_model.dart';
@@ -31,7 +32,7 @@ void main() {
       pendingAvatarStore: pendingAvatars = FakePendingAvatarStore(),
     );
     photoPicker = FakePhotoPickerService();
-    viewModel = SignUpViewModel(session, photoPicker);
+    viewModel = SignUpViewModel(session, PhotoRepository(photoPicker));
   });
 
   test('cenário 3 e dicionário de dados: cada campo recusa o valor inválido com a mensagem da spec', () {
