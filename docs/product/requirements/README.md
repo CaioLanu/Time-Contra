@@ -23,7 +23,7 @@ Em escopo:
 Fora de escopo:
 
 - Stack e hospedagem: são decisões de arquitetura, registradas em `AGENTS.md` e em
-  [architecture](../architecture/README.md).
+  [architecture](../../system/architecture/README.md).
 
 ## Contents
 

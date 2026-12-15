@@ -1,35 +1,23 @@
 # Time-Contra
 
 Marketplace de aluguel de campos de futebol: o gestor anuncia o campo e controla a agenda, o locatário busca no
-mapa e reserva. Os requisitos estão em [docs/requirements/](docs/requirements/README.md).
+mapa e reserva. Os requisitos estão em [docs/product/requirements/](docs/product/requirements/README.md).
 
 ## Stack
 
 - **App:** Flutter, um código só para Android, iOS e web.
 - **Backend:** Supabase: Postgres com PostGIS, Auth, Storage e Edge Functions. As regras dessa parte estão em
   [supabase/AGENTS.md](supabase/AGENTS.md).
-- **Estado e injeção de dependência:** `ChangeNotifier` e `package:provider`.
+- **Estado:** `ChangeNotifier`, lido na tela com `ListenableBuilder`.
+- **Injeção de dependência:** pelo construtor. O `lib/routing/router.dart` cria cada view model e passa os
+  repositories para ele.
+- **Rotas:** `go_router`.
 - **Pacotes:** pub, pelo Flutter SDK.
 
 ## Linguagens e scripts
 
 - O app é escrito em Dart. O backend é SQL (migrations) e TypeScript (Edge Functions).
 - Um script novo do repo é escrito em Dart e roda com `dart run`.
-
-## Commands
-
-As versões do toolchain estão fixadas em `mise.toml`; `mise install` na raiz instala todas. O Android SDK fica
-fora do mise: o `flutter doctor` diz o que falta.
-
-| Gate | Command |
-| --- | --- |
-| Static analysis | `flutter analyze` |
-| Type check | `flutter analyze`: o analyzer do Dart é o type checker |
-| Formatting | `dart format --output=none --set-exit-if-changed .` |
-| Build | `flutter build web` e `flutter build apk --debug` |
-| Tests | `flutter test` |
-| Run | `flutter run --dart-define-from-file=.env`, com o `.env` preenchido a partir do `.env.example`; na web, sempre `--web-port 8125`, a porta que o Supabase Auth aceita para o link de confirmação |
-| Docs site | `uvx zensical==0.0.71 build` |
 
 ## Architecture
 
@@ -63,7 +51,8 @@ As features de `lib/ui/` são as áreas do SRS: `accounts`, `fields`, `search`, 
 - Um arquivo em `ui/<feature>/widgets/` importa só o view model da sua tela, `ui/core/` e `domain/models/`.
   Nunca importa `data/`.
 - Um view model importa `data/repositories/`, `domain/use_cases/` e `domain/models/`. Nunca importa
-  `data/services/` nem `supabase_flutter`.
+  `data/services/` nem `supabase_flutter`. Hoje os view models de `accounts` importam
+  `data/services/auth_service.dart` por causa do `AuthFailure`; a correção é a issue #11.
 - Cada view tem exatamente um view model.
 - Um repository importa `data/services/`, `data/model/` e `domain/models/`. Nunca importa outro repository nem
   `ui/`. Dados de dois repositories se juntam no view model ou num use-case.
@@ -74,14 +63,18 @@ As features de `lib/ui/` são as áreas do SRS: `accounts`, `fields`, `search`, 
 
 ## Branches
 
-`main` é o único branch de longa duração, e todo PR vai para ela. Ela ainda não tem proteção configurada.
-
-## Design
-
-As telas são desenhadas no Figma. Os links dos arquivos e as imagens exportadas ficam em
-[docs/design/](docs/design/README.md).
+`homolog` é a branch de integração: todo PR vai para ela, e é nela que o app é testado. `main` é produção e
+recebe só o merge de `homolog` quando uma versão é aprovada.
 
 ## Language
 
-O repo é em PT-BR: docs, textos da interface e este arquivo. Código, nomes de arquivos e pastas, branches e
-commits são em inglês.
+O repo é em PT-BR: docs, textos da interface, comentários no código e este arquivo. Código, nomes de arquivos e
+pastas, branches e commits são em inglês.
+
+## Project skills
+
+Ficam em `.agents/skills/`.
+
+- `gates`: os comandos de cada gate, do app e do Supabase, e o build do site de docs.
+- `run`: preparar o toolchain e rodar o app no celular, no emulador ou na web.
+- `design`: o Figma, e como uma tela vira página em `docs/product/design/`.
