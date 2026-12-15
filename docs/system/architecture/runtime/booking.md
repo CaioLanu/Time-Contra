@@ -12,4 +12,4 @@ M1. Cobre FR-SRC-01, FR-SRC-05, FR-BKG-01, FR-BKG-03 e BR-03.
 6. O app mostra a reserva confirmada, ou avisa que o horário acabou de ser ocupado.
 
 Se a reserva depende de aprovação do gestor ainda está em aberto: Q4 em
-[Perguntas em aberto](../../requirements/open-questions.md#q4).
+[Perguntas em aberto](../../../product/requirements/open-questions.md#q4).

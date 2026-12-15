@@ -379,7 +379,7 @@ Os mesmos campos nas duas telas, exceto E-mail e Senha, que só existem em Criar
 ## Fora do escopo
 
 - Recuperar a senha esquecida, trocar e-mail ou senha, e excluir a conta: ficam para depois do M1. A exclusão
-  está em [Riscos](../../architecture/risks.md) por causa da LGPD.
+  está em [Riscos](../../../system/architecture/risks.md) por causa da LGPD.
 - Editar nome, telefone ou foto depois do cadastro: fica para quando houver uma tela de perfil.
 - Verificar o telefone por SMS: o telefone só tem o formato validado.
 - Login por telefone ou por outros provedores além de Google e Apple.

@@ -1,7 +1,7 @@
 # Criar conta e entrar
 
 M1. Cobre FR-ACC-01, FR-ACC-02 e BR-05. Detalhes na
-[spec 1.1](../../specs/1-accounts-access/sign-up-and-sign-in.md).
+[spec 1.1](../../../work/specs/1-accounts-access/sign-up-and-sign-in.md).
 
 ![Sequência do cadastro](../diagrams/runtime-sign-up.drawio.svg)
 

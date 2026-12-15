@@ -7,11 +7,11 @@ o constrói.
 
 O sistema liga gestores de campos de futebol a locatários: o gestor anuncia o campo e controla a agenda, o
 locatário encontra um campo no mapa e reserva um horário. Os objetivos de qualidade são os requisitos
-não funcionais do [SRS](../requirements/README.md#requirements).
+não funcionais do [SRS](../../product/requirements/README.md#requirements).
 
 ## 2. Restrições
 
-Estão em [Visão geral dos requisitos](../requirements/overview.md).
+Estão em [Visão geral dos requisitos](../../product/requirements/overview.md).
 
 ## 3. Contexto e escopo
 
@@ -42,6 +42,6 @@ Estão em [Visão geral dos requisitos](../requirements/overview.md).
 | 7. Implantação | [deployment.md](deployment.md) |
 | 8. Conceitos transversais | [concepts/](concepts/README.md) |
 | 9. Decisões | Em `docs/decisions/`, criada pela primeira ADR |
-| 10. Requisitos de qualidade | Os NFRs do [SRS](../requirements/README.md#requirements) |
+| 10. Requisitos de qualidade | Os NFRs do [SRS](../../product/requirements/README.md#requirements) |
 | 11. Riscos e dívida técnica | [risks.md](risks.md) |
-| 12. Glossário | [Glossário](../requirements/glossary.md) |
+| 12. Glossário | [Glossário](../../product/requirements/glossary.md) |
