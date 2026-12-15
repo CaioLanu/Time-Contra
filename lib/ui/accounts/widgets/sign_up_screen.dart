@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../domain/models/photo_source.dart';
 import '../../../domain/models/profile.dart';
 import '../../../routing/routes.dart';
 import '../view_models/sign_up_view_model.dart';
@@ -33,6 +34,30 @@ class _SignUpScreenState extends State<SignUpScreen> {
     _passwordController.dispose();
     _phoneController.dispose();
     super.dispose();
+  }
+
+  Future<void> _choosePhoto() async {
+    final source = await showModalBottomSheet<PhotoSource>(
+      context: context,
+      builder: (context) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.photo_camera),
+              title: const Text('Câmera'),
+              onTap: () => Navigator.pop(context, PhotoSource.camera),
+            ),
+            ListTile(
+              leading: const Icon(Icons.photo_library),
+              title: const Text('Galeria'),
+              onTap: () => Navigator.pop(context, PhotoSource.gallery),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (source != null) await widget.viewModel.pickPhoto(source);
   }
 
   Future<void> _submit() async {
@@ -136,6 +161,36 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           textInputAction: TextInputAction.done,
                           validator: viewModel.validatePhone,
                         ),
+                        const SizedBox(height: 16),
+                        Text(
+                          'Foto',
+                          style: Theme.of(context).textTheme.titleSmall,
+                        ),
+                        const SizedBox(height: 8),
+                        Row(
+                          children: [
+                            CircleAvatar(
+                              radius: 32,
+                              foregroundImage: switch (viewModel.photo) {
+                                final photo? => MemoryImage(photo),
+                                null => null,
+                              },
+                              child: const Icon(Icons.person),
+                            ),
+                            const SizedBox(width: 16),
+                            TextButton(
+                              onPressed: _choosePhoto,
+                              child: const Text('Escolher foto'),
+                            ),
+                          ],
+                        ),
+                        if (viewModel.photoError case final error?)
+                          Text(
+                            error,
+                            style: TextStyle(
+                              color: Theme.of(context).colorScheme.error,
+                            ),
+                          ),
                         const SizedBox(height: 16),
                         FormField<Role>(
                           validator: (_) => viewModel.validateRole(_role),

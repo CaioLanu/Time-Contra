@@ -5,6 +5,7 @@ import 'package:timecontra/domain/models/profile.dart';
 import 'package:timecontra/ui/accounts/view_models/sign_in_view_model.dart';
 
 import '../../fakes/fake_auth_service.dart';
+import '../../fakes/fake_pending_avatar_store.dart';
 import '../../fakes/fake_profile_service.dart';
 
 void main() {
@@ -30,6 +31,7 @@ void main() {
           },
         },
       ),
+      pendingAvatarStore: FakePendingAvatarStore(),
     );
     viewModel = SignInViewModel(session);
   });

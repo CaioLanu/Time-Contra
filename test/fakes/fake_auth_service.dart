@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:timecontra/data/services/auth_service.dart';
 
 class FakeAuthService implements AuthService {
@@ -7,7 +9,10 @@ class FakeAuthService implements AuthService {
   final Set<String> unconfirmedEmails = {};
   final List<({String email, Map<String, String> data})> signUps = [];
   final List<String> resentTo = [];
+  final signedInByLink = StreamController<void>.broadcast();
+  final expiredLinkOpened = StreamController<void>.broadcast();
   String? signedInUserId;
+  String? signedInEmail;
   AuthFailure? nextFailure;
   bool failResend = false;
 
@@ -15,7 +20,16 @@ class FakeAuthService implements AuthService {
   String? currentUserId() => signedInUserId;
 
   @override
+  String? currentUserEmail() => signedInEmail;
+
+  @override
   Stream<void> signedOutEvents() => const Stream.empty();
+
+  @override
+  Stream<void> signedInEvents() => signedInByLink.stream;
+
+  @override
+  Stream<void> expiredLinks() => expiredLinkOpened.stream;
 
   @override
   Future<String> signIn({
@@ -29,6 +43,7 @@ class FakeAuthService implements AuthService {
     }
     if (unconfirmedEmails.contains(email)) throw AuthFailure.emailNotConfirmed;
     signedInUserId = account.userId;
+    signedInEmail = email;
     return account.userId;
   }
 
@@ -53,6 +68,7 @@ class FakeAuthService implements AuthService {
   @override
   Future<void> signOut() async {
     signedInUserId = null;
+    signedInEmail = null;
   }
 
   void _throwPendingFailure() {

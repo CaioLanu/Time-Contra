@@ -66,5 +66,20 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>br.com.timecontra.app</string>
+			</array>
+		</dict>
+	</array>
+	<key>FlutterDeepLinkingEnabled</key>
+	<false/>
+	<key>NSCameraUsageDescription</key>
+	<string>O Time-Contra usa a câmera para tirar a foto do seu perfil.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>O Time-Contra acessa suas fotos para você escolher a foto do seu perfil.</string>
 </dict>
 </plist>

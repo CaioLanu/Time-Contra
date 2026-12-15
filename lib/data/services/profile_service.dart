@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class ProfileService {
@@ -17,4 +19,15 @@ class ProfileService {
         .from('avatars')
         .createSignedUrl(path, oneHourInSeconds);
   }
+
+  Future<void> uploadAvatar(String path, Uint8List png) => _client.storage
+      .from('avatars')
+      .uploadBinary(
+        path,
+        png,
+        fileOptions: const FileOptions(contentType: 'image/png', upsert: true),
+      );
+
+  Future<void> updateAvatarPath(String userId, String path) =>
+      _client.from('profiles').update({'avatar_path': path}).eq('id', userId);
 }

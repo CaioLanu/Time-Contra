@@ -2,15 +2,32 @@ import 'package:flutter/foundation.dart';
 
 import '../../../data/repositories/session_repository.dart';
 import '../../../data/services/auth_service.dart';
+import '../../../data/services/photo_picker_service.dart';
+import '../../../domain/models/photo_source.dart';
 import '../../../domain/models/profile.dart';
 import 'form_validators.dart' as form_validators;
 
 class SignUpViewModel extends ChangeNotifier {
-  SignUpViewModel(this._session);
+  SignUpViewModel(this._session, this._photoPicker);
 
   final SessionRepository _session;
+  final PhotoPickerService _photoPicker;
   bool submitting = false;
   String? errorMessage;
+  Uint8List? photo;
+  String? photoError;
+
+  Future<void> pickPhoto(PhotoSource source) async {
+    try {
+      final picked = await _photoPicker.pick(source);
+      if (picked == null) return;
+      photo = picked;
+      photoError = null;
+    } on PhotoRejected {
+      photoError = 'A foto precisa ser JPEG ou PNG de até 5 MB.';
+    }
+    notifyListeners();
+  }
 
   String? validateName(String? value) {
     final length = value?.trim().length ?? 0;
@@ -46,13 +63,21 @@ class SignUpViewModel extends ChangeNotifier {
     submitting = true;
     errorMessage = null;
     notifyListeners();
+    final normalizedEmail = form_validators.normalizeEmail(email);
     final failure = await _session.signUp(
       name: name.trim(),
-      email: form_validators.normalizeEmail(email),
+      email: normalizedEmail,
       password: password,
       phone: _digitsOf(phone),
       role: role,
     );
+    final chosenPhoto = photo;
+    if (failure == null && chosenPhoto != null) {
+      await _session.rememberPendingAvatar(
+        email: normalizedEmail,
+        png: chosenPhoto,
+      );
+    }
     submitting = false;
     errorMessage = switch (failure) {
       null => null,

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -15,8 +17,27 @@ class AuthService {
 
   String? currentUserId() => _client.currentUser?.id;
 
+  String? currentUserEmail() => _client.currentUser?.email;
+
   Stream<void> signedOutEvents() => _client.onAuthStateChange.where(
     (change) => change.event == AuthChangeEvent.signedOut,
+  );
+
+  Stream<void> signedInEvents() => _client.onAuthStateChange.where(
+    (change) => change.event == AuthChangeEvent.signedIn,
+  );
+
+  Stream<void> expiredLinks() => _client.onAuthStateChange.transform(
+    StreamTransformer<AuthState, void>.fromHandlers(
+      handleData: (_, _) {},
+      handleError: (error, stackTrace, sink) {
+        if (error is AuthException) {
+          sink.add(null);
+        } else {
+          sink.addError(error, stackTrace);
+        }
+      },
+    ),
   );
 
   Future<String> signIn({

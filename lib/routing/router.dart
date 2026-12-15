@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../data/repositories/session_repository.dart';
+import '../data/services/photo_picker_service.dart';
 import '../domain/models/profile.dart';
 import '../ui/accounts/view_models/confirm_email_view_model.dart';
 import '../ui/accounts/view_models/sign_in_view_model.dart';
@@ -45,56 +46,66 @@ Redirect? redirectFor(
 
 GoRouter buildRouter(
   SessionRepository session,
+  PhotoPickerService photoPicker,
   GlobalKey<ScaffoldMessengerState> messengerKey,
-) => GoRouter(
-  initialLocation: signInPath,
-  refreshListenable: session,
-  redirect: (context, state) {
-    final redirect = redirectFor(
-      session.currentProfile(),
-      state.uri,
-      awaitingConfirmation: session.pendingConfirmationEmail() != null,
-    );
-    final notice = redirect?.notice;
-    if (notice != null) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        messengerKey.currentState?.showSnackBar(
-          SnackBar(content: Text(notice)),
-        );
-      });
-    }
-    return redirect?.location;
-  },
-  routes: [
-    GoRoute(
-      path: signInPath,
-      builder: (context, state) =>
-          SignInScreen(viewModel: SignInViewModel(session)),
-    ),
-    GoRoute(
-      path: signUpPath,
-      builder: (context, state) =>
-          SignUpScreen(viewModel: SignUpViewModel(session)),
-    ),
-    GoRoute(
-      path: confirmEmailPath,
-      builder: (context, state) => ConfirmEmailScreen(
-        viewModel: ConfirmEmailViewModel(
-          session,
-          clock: DateTime.now,
-          fromSignIn: state.uri.queryParameters['from'] == 'sign-in',
+) {
+  void showNotice(String notice) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      messengerKey.currentState?.showSnackBar(SnackBar(content: Text(notice)));
+    });
+  }
+
+  final router = GoRouter(
+    initialLocation: signInPath,
+    refreshListenable: session,
+    redirect: (context, state) {
+      final redirect = redirectFor(
+        session.currentProfile(),
+        state.uri,
+        awaitingConfirmation: session.pendingConfirmationEmail() != null,
+      );
+      final notice = redirect?.notice;
+      if (notice != null) showNotice(notice);
+      return redirect?.location;
+    },
+    routes: [
+      GoRoute(
+        path: signInPath,
+        builder: (context, state) =>
+            SignInScreen(viewModel: SignInViewModel(session)),
+      ),
+      GoRoute(
+        path: signUpPath,
+        builder: (context, state) =>
+            SignUpScreen(viewModel: SignUpViewModel(session, photoPicker)),
+      ),
+      GoRoute(
+        path: confirmEmailPath,
+        builder: (context, state) => ConfirmEmailScreen(
+          viewModel: ConfirmEmailViewModel(
+            session,
+            clock: DateTime.now,
+            fromSignIn: state.uri.queryParameters['from'] == 'sign-in',
+          ),
         ),
       ),
-    ),
-    GoRoute(
-      path: managerPath,
-      builder: (context, state) =>
-          FieldsScreen(viewModel: FieldsViewModel(session)),
-    ),
-    GoRoute(
-      path: renterPath,
-      builder: (context, state) =>
-          SearchScreen(viewModel: SearchViewModel(session)),
-    ),
-  ],
-);
+      GoRoute(
+        path: managerPath,
+        builder: (context, state) =>
+            FieldsScreen(viewModel: FieldsViewModel(session)),
+      ),
+      GoRoute(
+        path: renterPath,
+        builder: (context, state) =>
+            SearchScreen(viewModel: SearchViewModel(session)),
+      ),
+    ],
+  );
+  session.expiredLinks().listen((_) {
+    router.go(signInPath);
+    showNotice(
+      'Este link expirou. Entre com seu e-mail e senha para receber um novo.',
+    );
+  });
+  return router;
+}

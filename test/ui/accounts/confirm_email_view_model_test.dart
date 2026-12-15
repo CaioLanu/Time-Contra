@@ -4,6 +4,7 @@ import 'package:timecontra/domain/models/profile.dart';
 import 'package:timecontra/ui/accounts/view_models/confirm_email_view_model.dart';
 
 import '../../fakes/fake_auth_service.dart';
+import '../../fakes/fake_pending_avatar_store.dart';
 import '../../fakes/fake_profile_service.dart';
 
 void main() {
@@ -16,6 +17,7 @@ void main() {
     final session = SessionRepository(
       authService: authService,
       profileService: FakeProfileService(rows: {}),
+      pendingAvatarStore: FakePendingAvatarStore(),
     );
     await session.signUp(
       name: 'Bruno',
@@ -68,6 +70,7 @@ void main() {
       final limitedSession = SessionRepository(
         authService: rateLimited,
         profileService: FakeProfileService(rows: {}),
+        pendingAvatarStore: FakePendingAvatarStore(),
       );
       rateLimited.failResend = true;
       await limitedSession.signIn(

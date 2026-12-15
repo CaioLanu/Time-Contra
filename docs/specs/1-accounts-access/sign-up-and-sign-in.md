@@ -71,8 +71,13 @@ O ícone do app, o link de confirmação do e-mail (regra 4) ou o endereço do a
 - "Criar conta" valida os campos (ver Dicionário de dados) e mostra cada erro abaixo do campo.
 - Com tudo válido, o Supabase Auth cria o usuário com nome, telefone e perfil. Um trigger do banco grava a
   linha de `profiles` com esses dados no mesmo instante, e o app abre Confirme seu e-mail.
+- A foto é escolhida em "Escolher foto", que oferece "Câmera" e "Galeria". A original é validada (JPEG ou PNG, até
+  5 MB) e reduzida para 512 px de largura em PNG, que é o arquivo guardado e enviado.
+- No iOS, os pedidos de permissão dizem: "O Time-Contra usa a câmera para tirar a foto do seu perfil." e
+  "O Time-Contra acessa suas fotos para você escolher a foto do seu perfil."
 - Até a confirmação não há sessão, então a foto escolhida fica guardada no aparelho. Ela vai para o bucket
-  `avatars` logo depois da primeira entrada nesse aparelho. Se a pessoa confirma o e-mail em outro aparelho, a
+  `avatars` logo depois da primeira entrada nesse aparelho, e só se a conta que entrou é a do cadastro que escolheu a
+  foto. Se a pessoa confirma o e-mail em outro aparelho, a
   conta fica sem foto.
 - Se o e-mail já tem conta, o app mostra a mesma tela Confirme seu e-mail, sem dizer que a conta existe. Assim
   ninguém descobre quem está cadastrado.

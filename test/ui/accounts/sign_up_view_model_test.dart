@@ -1,15 +1,22 @@
+import 'dart:typed_data';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:timecontra/data/repositories/session_repository.dart';
 import 'package:timecontra/data/services/auth_service.dart';
+import 'package:timecontra/domain/models/photo_source.dart';
 import 'package:timecontra/domain/models/profile.dart';
 import 'package:timecontra/ui/accounts/view_models/sign_up_view_model.dart';
 
 import '../../fakes/fake_auth_service.dart';
+import '../../fakes/fake_pending_avatar_store.dart';
+import '../../fakes/fake_photo_picker_service.dart';
 import '../../fakes/fake_profile_service.dart';
 
 void main() {
   late FakeAuthService authService;
   late SessionRepository session;
+  late FakePendingAvatarStore pendingAvatars;
+  late FakePhotoPickerService photoPicker;
   late SignUpViewModel viewModel;
 
   setUp(() {
@@ -21,8 +28,10 @@ void main() {
     session = SessionRepository(
       authService: authService,
       profileService: FakeProfileService(rows: {}),
+      pendingAvatarStore: pendingAvatars = FakePendingAvatarStore(),
     );
-    viewModel = SignUpViewModel(session);
+    photoPicker = FakePhotoPickerService();
+    viewModel = SignUpViewModel(session, photoPicker);
   });
 
   test('cenário 3 e dicionário de dados: cada campo recusa o valor inválido com a mensagem da spec', () {
@@ -104,4 +113,39 @@ void main() {
     );
     expect(session.pendingConfirmationEmail(), isNull);
   });
+
+  test(
+    'foto fora do formato ou do tamanho mostra a mensagem da spec',
+    () async {
+      photoPicker.rejectNext = true;
+
+      await viewModel.pickPhoto(PhotoSource.gallery);
+
+      expect(viewModel.photo, isNull);
+      expect(
+        viewModel.photoError,
+        'A foto precisa ser JPEG ou PNG de até 5 MB.',
+      );
+    },
+  );
+
+  test(
+    'cenário 18: a foto escolhida fica guardada até a primeira sessão',
+    () async {
+      final png = Uint8List.fromList([137, 80, 78, 71]);
+      photoPicker.nextPhoto = png;
+      await viewModel.pickPhoto(PhotoSource.camera);
+
+      await viewModel.signUp(
+        name: 'Bruno',
+        email: 'Bruno@Exemplo.test',
+        password: '12345678',
+        phone: '11912345678',
+        role: Role.manager,
+      );
+
+      expect(pendingAvatars.pending?.email, 'bruno@exemplo.test');
+      expect(pendingAvatars.pending?.png, png);
+    },
+  );
 }
