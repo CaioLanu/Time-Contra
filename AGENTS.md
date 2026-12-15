@@ -66,6 +66,10 @@ As features de `lib/ui/` são as áreas do SRS: `accounts`, `fields`, `search`, 
 `homolog` é a branch de integração: todo PR vai para ela, e é nela que o app é testado. `main` é produção e
 recebe só o merge de `homolog` quando uma versão é aprovada.
 
+`homolog` é a branch padrão do repo, então o `closes #n` de um PR fecha a issue no merge em `homolog`, e ela vai
+para Done. O status Staging do Project não acontece sozinho: quem quiser usá-lo marca a issue à mão antes do
+merge.
+
 ## Language
 
 O repo é em PT-BR: docs, textos da interface, comentários no código e este arquivo. Código, nomes de arquivos e
