@@ -54,3 +54,4 @@ Cada requisito aprovado de um marco planejado está em exatamente um épico.
 ## Sprints
 
 - [Sprint 1](sprints/sprint-01.md): gestor e locatário criam conta e entram no app, no celular e na web.
+- [Sprint 2](sprints/sprint-02.md): o gestor cadastra seus campos, com horários disponíveis e preço por número de times.

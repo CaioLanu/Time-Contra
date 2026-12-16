@@ -21,7 +21,8 @@ Estão em [Visão geral dos requisitos](../../product/requirements/overview.md).
 | --- | --- | --- |
 | Gestor | Cadastra campos, horários e preços; consulta a agenda, os pagamentos e as visualizações | M1 |
 | Locatário | Busca campos, reserva horários; no M2, paga pelo app e cria campeonatos | M1 |
-| Provedor de mapas | Mapa e geocodificação dos endereços; o fornecedor é escolhido na spec da busca | M1 |
+| Google Maps Platform | Mapa no app e geocodificação dos endereços dos campos ([spec 2.1](../../work/specs/2-field-listing/register-and-edit-field.md)) | M1 |
+| ViaCEP | Endereço a partir do CEP, no cadastro do campo | M1 |
 | Gateway de pagamento | Recebe o pagamento, retém a comissão e repassa ao gestor; o fornecedor é escolhido na spec de pagamento | M2 |
 | Lojas de apps | Distribuem o app para Android (Google Play) e iOS (App Store) | M1 |
 
