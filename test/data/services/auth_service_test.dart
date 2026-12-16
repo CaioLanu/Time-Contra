@@ -18,4 +18,18 @@ void main() {
     expect(isExpiredLink(AuthException('Session expired.')), isFalse);
     expect(isExpiredLink(Exception('offline')), isFalse);
   });
+
+  test(
+    'cenário 4: e-mail de conta já confirmada conta como cadastro aceito',
+    () {
+      final existing = AuthApiException(
+        'User already registered',
+        statusCode: '422',
+        code: 'user_already_exists',
+      );
+
+      expect(isExistingAccount(existing), isTrue);
+      expect(isExistingAccount(AuthException('Signups not allowed')), isFalse);
+    },
+  );
 }

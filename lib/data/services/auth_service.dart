@@ -10,6 +10,11 @@ import '../../domain/models/auth_failure.dart';
 bool isExpiredLink(Object error) =>
     error is AuthException && error.statusCode == 'otp_expired';
 
+// Para e-mail de conta já confirmada, o Supabase recusa o cadastro. O app segue
+// como se tivesse aceitado, para não revelar que a conta existe (cenário 4).
+bool isExistingAccount(AuthException error) =>
+    error.code == 'user_already_exists';
+
 class AuthService {
   AuthService(this._client);
 
@@ -67,6 +72,7 @@ class AuthService {
         data: profile,
       );
     } on AuthException catch (error) {
+      if (isExistingAccount(error)) return;
       throw _failureFor(error);
     }
   }
