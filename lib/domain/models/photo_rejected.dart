@@ -1,0 +1,1 @@
+class PhotoRejected implements Exception {}

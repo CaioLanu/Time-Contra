@@ -1,17 +1,18 @@
 import 'package:flutter/foundation.dart';
 
+import '../../../data/repositories/photo_repository.dart';
 import '../../../data/repositories/session_repository.dart';
-import '../../../data/services/auth_service.dart';
-import '../../../data/services/photo_picker_service.dart';
+import '../../../domain/models/auth_failure.dart';
+import '../../../domain/models/photo_rejected.dart';
 import '../../../domain/models/photo_source.dart';
 import '../../../domain/models/profile.dart';
 import 'form_validators.dart' as form_validators;
 
 class SignUpViewModel extends ChangeNotifier {
-  SignUpViewModel(this._session, this._photoPicker);
+  SignUpViewModel(this._session, this._photos);
 
   final SessionRepository _session;
-  final PhotoPickerService _photoPicker;
+  final PhotoRepository _photos;
   bool submitting = false;
   String? errorMessage;
   Uint8List? photo;
@@ -19,7 +20,7 @@ class SignUpViewModel extends ChangeNotifier {
 
   Future<void> pickPhoto(PhotoSource source) async {
     try {
-      final picked = await _photoPicker.pick(source);
+      final picked = await _photos.pick(source);
       if (picked == null) return;
       photo = picked;
       photoError = null;

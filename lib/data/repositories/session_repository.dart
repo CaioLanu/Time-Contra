@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import '../../domain/models/auth_failure.dart';
 import '../../domain/models/profile.dart';
 import '../services/auth_service.dart';
 import '../services/pending_avatar_store.dart';

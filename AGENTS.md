@@ -48,11 +48,10 @@ As features de `lib/ui/` são as áreas do SRS: `accounts`, `fields`, `search`, 
 
 ### Quem importa quem
 
-- Um arquivo em `ui/<feature>/widgets/` importa só o view model da sua tela, `ui/core/` e `domain/models/`.
-  Nunca importa `data/`.
+- Um arquivo em `ui/<feature>/widgets/` importa só o view model da sua tela, `ui/core/`, `domain/models/`, e
+  `go_router` com `routing/routes.dart` para navegar. Nunca importa `data/`.
 - Um view model importa `data/repositories/`, `domain/use_cases/` e `domain/models/`. Nunca importa
-  `data/services/` nem `supabase_flutter`. Hoje os view models de `accounts` importam
-  `data/services/auth_service.dart` por causa do `AuthFailure`; a correção é a issue #11.
+  `data/services/` nem `supabase_flutter`.
 - Cada view tem exatamente um view model.
 - Um repository importa `data/services/`, `data/model/` e `domain/models/`. Nunca importa outro repository nem
   `ui/`. Dados de dois repositories se juntam no view model ou num use-case.

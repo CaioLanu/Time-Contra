@@ -3,12 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-enum AuthFailure implements Exception {
-  invalidCredentials,
-  emailNotConfirmed,
-  tooManyAttempts,
-  unavailable,
-}
+import '../../domain/models/auth_failure.dart';
 
 class AuthService {
   AuthService(this._client);

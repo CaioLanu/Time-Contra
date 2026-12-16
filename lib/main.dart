@@ -4,6 +4,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'data/repositories/photo_repository.dart';
 import 'data/repositories/session_repository.dart';
 import 'data/services/auth_service.dart';
 import 'data/services/pending_avatar_store.dart';
@@ -35,7 +36,7 @@ Future<void> main() async {
     TimeContraApp(
       router: buildRouter(
         session,
-        PhotoPickerService(ImagePicker()),
+        PhotoRepository(PhotoPickerService(ImagePicker())),
         messengerKey,
       ),
       messengerKey: messengerKey,

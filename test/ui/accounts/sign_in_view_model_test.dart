@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:timecontra/data/repositories/session_repository.dart';
-import 'package:timecontra/data/services/auth_service.dart';
+import 'package:timecontra/domain/models/auth_failure.dart';
 import 'package:timecontra/domain/models/profile.dart';
 import 'package:timecontra/ui/accounts/view_models/sign_in_view_model.dart';
 
