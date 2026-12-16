@@ -5,6 +5,11 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../domain/models/auth_failure.dart';
 
+// O gotrue lê o error_code da URL do link e o põe em statusCode. Os outros erros
+// do stream, como a falha de rede ao renovar o token, não vêm de um link.
+bool isExpiredLink(Object error) =>
+    error is AuthException && error.statusCode == 'otp_expired';
+
 class AuthService {
   AuthService(this._client);
 
@@ -25,12 +30,8 @@ class AuthService {
   Stream<void> expiredLinks() => _client.onAuthStateChange.transform(
     StreamTransformer<AuthState, void>.fromHandlers(
       handleData: (_, _) {},
-      handleError: (error, stackTrace, sink) {
-        if (error is AuthException) {
-          sink.add(null);
-        } else {
-          sink.addError(error, stackTrace);
-        }
+      handleError: (error, _, sink) {
+        if (isExpiredLink(error)) sink.add(null);
       },
     ),
   );
