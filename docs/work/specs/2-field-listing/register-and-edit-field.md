@@ -1,6 +1,6 @@
 # 2.1 — Cadastrar e editar campo (gestor)
 
-> **Status:** closed
+> **Status:** published
 > **Perfil:** UI
 > **Módulo:** `lib/ui/fields/`, `lib/data/`, `supabase/`
 > **Épico:** #2
@@ -346,7 +346,7 @@ carregar seus campos. Confira sua conexão e tente de novo."
 
 ## Divisão em tarefas
 
-| # | Título | Escopo | Critério de aceite | Depende de |
-| --- | --- | --- | --- | --- |
-| 1 | Criar a tabela de campos no Supabase | Migration de `fields` com PostGIS, catálogos por `check`, índice GIN e RLS; testes pgTAP em `supabase/tests/` | Cenários 9, 10, 11 e 12 | — |
-| 3 | Listar, cadastrar e editar campo | Meus campos, Cadastrar campo e Editar campo em `lib/ui/fields/`; rotas; repository e services de campos, ViaCEP e Geocoding; `google_maps_flutter` e a chave nas três plataformas | Cenários 1 a 8 e 13 a 17 | 1, 2 |
+| # | Título | Escopo | Critério de aceite | Depende de | Issue |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Criar a tabela de campos no Supabase | Migration de `fields` com PostGIS, catálogos por `check`, índice GIN e RLS; testes pgTAP em `supabase/tests/` | Cenários 9, 10, 11 e 12 | — | #21 |
+| 3 | Listar, cadastrar e editar campo | Meus campos, Cadastrar campo e Editar campo em `lib/ui/fields/`; rotas; repository e services de campos, ViaCEP e Geocoding; `google_maps_flutter` e a chave nas três plataformas | Cenários 1 a 8 e 13 a 17 | 1, 2 | #22 |

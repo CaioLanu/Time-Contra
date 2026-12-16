@@ -1,6 +1,6 @@
 # 2.2 — Definir horários e preços (gestor)
 
-> **Status:** closed
+> **Status:** published
 > **Perfil:** UI
 > **Módulo:** `lib/ui/fields/`, `lib/data/`, `supabase/`
 > **Épico:** #2
@@ -295,6 +295,6 @@ E mostra "Campo não encontrado."
 
 ## Divisão em tarefas
 
-| # | Título | Escopo | Critério de aceite | Depende de |
-| --- | --- | --- | --- | --- |
-| 2 | Definir horários e preços | Migration de `field_availability` e `field_prices` com constraints, triggers, RLS, a função de gravação e a função de preço; testes pgTAP; tela Horários e preços, rota e repository; um campo de cada gestor no `supabase/seed.sql`, para testar a tela pela rota antes da tarefa 3 | Cenários 1 a 14 | 1 |
+| # | Título | Escopo | Critério de aceite | Depende de | Issue |
+| --- | --- | --- | --- | --- | --- |
+| 2 | Definir horários e preços | Migration de `field_availability` e `field_prices` com constraints, triggers, RLS, a função de gravação e a função de preço; testes pgTAP; tela Horários e preços, rota e repository; um campo de cada gestor no `supabase/seed.sql`, para testar a tela pela rota antes da tarefa 3 | Cenários 1 a 14 | 1 | #23 |
