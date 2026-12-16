@@ -6,7 +6,8 @@ description: Use antes de dar uma mudança por pronta, para rodar os gates do ap
 # Gates
 
 Rode na raiz do repo, nesta ordem, do mais barato para o mais caro. Cada um precisa sair com 0, sem erro nem
-aviso. O toolchain vem do `mise.toml` (veja a skill `run`).
+aviso. O toolchain vem do `mise.toml` (veja a skill `run`). O CI, em `.github/workflows/gates.yml`, roda
+os mesmos gates em todo PR para `homolog` e `main`; quem muda um gate aqui muda também o workflow.
 
 ## App (Flutter)
 
@@ -24,7 +25,7 @@ Os dois comandos precisam do Supabase local de pé: `supabase start`, com o Dock
 
 | Gate | Comando |
 | --- | --- |
-| Análise estática | `supabase db lint` |
+| Análise estática | `supabase db lint --fail-on warning` |
 | Checagem de tipos | n/a: não existe Edge Function até o M2 |
 | Formatação | n/a: não existe Edge Function até o M2 |
 | Testes | `supabase test db` |
@@ -34,4 +35,4 @@ Quando a primeira Edge Function entrar, os dois n/a viram `deno check` e `deno f
 
 ## Site de docs
 
-Quando a mudança toca `docs/` ou `zensical.toml`: `uvx zensical==0.1.6 build`, sem nenhum aviso na saída.
+Quando a mudança toca `docs/` ou `zensical.toml`: `uvx zensical==0.1.6 build --strict`, que falha com qualquer aviso.

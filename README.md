@@ -32,12 +32,14 @@ O seed local cria duas contas de teste, `gestor@timecontra.test` e `locatario@ti
 | Análise estática e tipos | `flutter analyze` |
 | Formatação | `dart format .` |
 | Testes do app | `flutter test` |
-| Lint do banco | `supabase db lint` |
+| Lint do banco | `supabase db lint --fail-on warning` |
 | Testes do banco (pgTAP) | `supabase test db` |
 | Site de docs local | `uvx zensical==0.1.6 serve --open` |
 
 Os comandos do Supabase precisam do `supabase start` de pé. A lista completa do que roda antes de um PR está em
-[.agents/skills/gates](.agents/skills/gates/SKILL.md).
+[.agents/skills/gates](.agents/skills/gates/SKILL.md), e o CI
+([.github/workflows/gates.yml](.github/workflows/gates.yml)) roda os mesmos gates em todo PR para `homolog` e
+`main`.
 
 ## Documentação
 
