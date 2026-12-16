@@ -328,7 +328,7 @@ Os mesmos campos nas duas telas, exceto E-mail e Senha, que só existem em Criar
 | `Senha` | Senha (72) | Sim | Sim | 8 a 72 caracteres, com botão para mostrar e esconder. Erro: "A senha precisa ter pelo menos 8 caracteres." |
 | `Telefone` | Telefone | Sim | Sim | DDD + número, 10 ou 11 dígitos, com a máscara "(11) 91234-5678"; guardado só com dígitos. Erro: "Informe um telefone com DDD." |
 | `Perfil` | Opção única | Sim | Sim | "Gestor de campo" grava `manager`; "Locatário" grava `renter`. Nenhuma opção vem marcada. Erro: "Escolha um perfil." |
-| `Foto` | Imagem | Sim | Não | JPEG ou PNG, até 5 MB, da câmera ou da galeria. Em Complete seu cadastro, vem com a foto do provedor quando houver. Erro: "A foto precisa ser JPEG ou PNG de até 5 MB." |
+| `Foto` | Imagem | Sim | Não | JPEG ou PNG, da câmera ou da galeria. O app reduz a foto para 512 px de largura antes de checar o tamanho, e a foto reduzida tem até 5 MB. Em Complete seu cadastro, vem com a foto do provedor quando houver. Erro: "A foto precisa ser JPEG ou PNG de até 5 MB." |
 
 ### Entrar
 
