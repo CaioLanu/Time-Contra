@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1 · 2026-12-16
+
+As specs 2.1 e 2.2 (anúncio de campos) detalharam o que já estava aprovado.
+
+- Esclarecido: FR-FLD-01, o anúncio entra na busca quando o campo está ativo e tem horário e preço.
+- Glossário: os catálogos de tipo de campo e de estrutura.
+
 ## 1.1.0 · 2026-10-20
 
 A spec 1.1 (criar conta e entrar) respondeu a Q7.

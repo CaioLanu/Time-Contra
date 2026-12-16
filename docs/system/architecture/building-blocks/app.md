@@ -8,7 +8,7 @@ e conversa com o Supabase.
 - Guardar uma regra que o banco consegue garantir. A reserva única por horário e o isolamento entre gestores são
   do [banco](supabase.md#banco).
 - Falar com o gateway de pagamento. Isso é das [Edge Functions](supabase.md#edge-functions).
-- Guardar segredo. O app só tem a chave pública do Supabase.
+- Guardar segredo. O app só tem a chave pública do Supabase e a chave da Google Maps Platform, restrita ao app.
 
 ## Partes
 

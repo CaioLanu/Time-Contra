@@ -16,7 +16,8 @@ usuário. Um gestor só alcança os dados dos próprios campos (NFR-SEC-01).
 ## Segredos
 
 O app carrega só a chave pública do Supabase, que depende do RLS para ser segura. A chave de serviço do Supabase
-e a chave do gateway de pagamento ficam só nas Edge Functions.
+e a chave do gateway de pagamento ficam só nas Edge Functions. A chave da Google Maps Platform vai no app, como
+o Google prevê, e é protegida pela restrição ao pacote do app e ao domínio da web.
 
 ## Dados pessoais
 

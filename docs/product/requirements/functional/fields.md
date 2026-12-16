@@ -10,7 +10,9 @@ O cadastro de cada campo pelo gestor, que vira o anúncio visto pelos locatário
 
 > Como gestor, quero cadastrar meu campo, para que locatários o encontrem.
 
-O sistema deve permitir ao gestor cadastrar um campo com endereço, tipo de campo e estrutura.
+O sistema deve permitir ao gestor cadastrar um campo com endereço, tipo de campo e estrutura. O anúncio fica
+disponível na busca quando o campo está ativo e tem horário disponível e preço
+([spec 2.1](../../../work/specs/2-field-listing/register-and-edit-field.md)).
 
 | Attribute | Value |
 | --- | --- |
